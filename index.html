@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Ôn tập Phân tổ thống kê - 50 câu trắc nghiệm</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f6f9;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .question {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .question p {
+      font-weight: bold;
+    }
+    .options label {
+      display: block;
+      margin: 5px 0;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .options label:hover {
+      background: #f0f0f0;
+    }
+    button {
+      margin-top: 8px;
+      padding: 6px 12px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 8px;
+      font-weight: bold;
+    }
+    .correct { color: green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <h1>Trắc nghiệm Ôn tập Phân tổ Thống kê (50 câu)</h1>
+  <div id="quiz"></div>
+
+  <script>
+    const questions = [
+      {q:"Phân tổ thống kê là gì?", opts:["Phân chia hiện tượng thành nhóm theo một hay nhiều tiêu thức nghiên cứu","Phân chia dữ liệu ngẫu nhiên","Gom số liệu vào một bảng duy nhất","Tách dữ liệu thành từng đơn vị riêng lẻ"], ans:0},
+      {q:"Mục đích của phân tổ thống kê là:", opts:["Nhận diện đặc điểm bản chất, cơ cấu, quan hệ của hiện tượng","Tăng số lượng bảng biểu","Đơn giản hóa mọi số liệu","Chỉ để tính trung bình"], ans:0},
+      {q:"Tiêu thức phân tổ là gì?", opts:["Đặc điểm được chọn làm căn cứ phân chia tổng thể","Bảng kết quả phân phối","Giá trị trung bình của dữ liệu","Đơn vị tổng thể"], ans:0},
+      {q:"Phân tổ theo một tiêu thức gọi là:", opts:["Phân tổ một chiều","Phân tổ hai chiều","Phân tổ nhiều chiều","Phân tổ tổ hợp"], ans:0},
+      {q:"Phân tổ theo hai tiêu thức gọi là:", opts:["Phân tổ một chiều","Phân tổ hai chiều","Phân tổ nhiều chiều","Phân tổ hỗn hợp"], ans:1},
+      {q:"Phân tổ nhằm nghiên cứu mối liên hệ giữa các tiêu thức thì gọi là:", opts:["Phân tổ đơn giản","Phân tổ kết hợp","Phân tổ đặc biệt","Phân tổ ngẫu nhiên"], ans:1},
+      {q:"Dãy số phân phối là gì?", opts:["Sắp xếp các đơn vị tổng thể theo trị số của một tiêu thức và tần số","Dãy số liệu thời gian","Dãy chỉ tiêu trung bình","Danh sách mẫu điều tra"], ans:0},
+      {q:"Trong bảng phân phối tần số, cột quan trọng nhất là:", opts:["Giá trị tiêu thức (hoặc khoảng lớp) và tần số","Ghi chú","Tên đơn vị điều tra","Số thứ tự"], ans:0},
+      {q:"Tần số (f) là gì?", opts:["Số lần xuất hiện của một giá trị/nhóm giá trị tiêu thức","Số trung bình cộng","Tỉ lệ phần trăm","Số lớn nhất trong dãy số"], ans:0},
+      {q:"Tần suất (p) được tính bằng:", opts:["p = f/n","p = f × n","p = n/f","p = f²"], ans:0},
+      {q:"Khi phân tổ theo khoảng, chiều dài khoảng lớp được tính theo công thức:", opts:["k = n/R","h = R/k","R = h×k","Cả B và C đúng"], ans:3},
+      {q:"Trong công thức Sturges, số lớp k ≈:", opts:["1+3.322logn","n/2","n","logn"], ans:0},
+      {q:"Khoảng biến thiên (R) được tính bằng:", opts:["R = Xmax + Xmin","R = Xmax - Xmin","R = X̄","R = σ"], ans:1},
+      {q:"Bảng phân phối tần suất khác bảng tần số ở điểm:", opts:["Thay vì số lần, nó ghi tỉ lệ phần trăm","Thêm cột chú thích","Không có giá trị tiêu thức","Không thể hiện số liệu"], ans:0},
+      {q:"Bảng phân phối tích lũy cho biết:", opts:["Số lượng (hoặc tỉ lệ) không nhỏ hơn một giá trị nào đó","Số lượng (hoặc tỉ lệ) nhỏ hơn hoặc bằng một giá trị nào đó","Giá trị trung bình","Sai số của dữ liệu"], ans:1},
+      {q:"Biểu đồ histogram thường được sử dụng để biểu diễn:", opts:["Phân phối tần số","Dãy số thời gian","Tương quan","Biểu đồ cơ cấu"], ans:0},
+      {q:"Ý nghĩa của phân tổ thống kê:", opts:["Phát hiện tính chất, cơ cấu và mối liên hệ của hiện tượng","Đơn giản hóa số liệu","Giúp chuẩn bị cho các phân tích tiếp theo","Cả A và C"], ans:3},
+      {q:"Phân tổ theo khoảng thường dùng cho tiêu thức:", opts:["Liên tục (số lượng, thời gian, thu nhập…)","Định tính (giới tính, màu sắc)","Địa điểm","Chỉ số giá"], ans:0},
+      {q:"Phân tổ một chiều theo tiêu thức định tính thường cho ra:", opts:["Bảng cơ cấu","Bảng tần số","Bảng dãy thời gian","Bảng hồi quy"], ans:0},
+      {q:"Để lập bảng phân phối tần số trong SPSS, ta dùng lệnh:", opts:["Analyze → Descriptive Statistics → Frequencies","Graphs → Chart Builder","Transform → Compute","Analyze → Compare Means"], ans:0},
+      {q:"SPSS có thể vẽ histogram đi kèm với:", opts:["Bảng phân phối tần số","Phân tích hồi quy","Thống kê trung bình","Cả B và C"], ans:0},
+      {q:"Trong SPSS, để tính tần suất (%) cần chọn thêm tùy chọn nào trong Frequencies?", opts:["Percent","Mean","Variance","Mode"], ans:0},
+      {q:"Từ bảng phân phối có thể tính được:", opts:["Trung bình, trung vị, mốt","Phương sai, độ lệch chuẩn","Hệ số biến thiên","Tất cả các chỉ tiêu trên"], ans:3},
+      {q:"Để tính trung vị từ bảng phân phối khoảng, cần xác định:", opts:["Lớp chứa trung vị","Tần suất của từng lớp","Tích lũy tần số","Cả A, B, C"], ans:3},
+      {q:"Trong công thức nội suy trung vị, L là gì?", opts:["Giới hạn dưới của lớp chứa trung vị","Giới hạn trên","Độ rộng khoảng","Tần số lớp"], ans:0},
+      {q:"Nếu phân tổ thu nhập hộ gia đình thành 5 nhóm, ta được:", opts:["Bảng cơ cấu thu nhập","Bảng phân phối tần số","Cả A và B","Không đúng"], ans:2},
+      {q:"Nếu tần suất tích lũy đến lớp thứ 3 = 65%, nghĩa là:", opts:["65% số đơn vị có giá trị ≤ giới hạn trên của lớp 3","65% số đơn vị có giá trị ≥ giới hạn dưới lớp 3","65% số đơn vị trong lớp 3","Không có ý nghĩa"], ans:0},
+      {q:"Trong phân phối đối xứng, mối quan hệ giữa mean, median, mode:", opts:["Mean = Median = Mode","Mean > Median > Mode","Mean < Median < Mode","Không có mối quan hệ"], ans:0},
+      {q:"Sai lầm khi phân tổ thống kê thường là:", opts:["Chọn tiêu thức không phù hợp","Quá nhiều hoặc quá ít nhóm","Chia khoảng lớp không đều","Tất cả các phương án trên"], ans:3},
+      {q:"Nếu chọn số lớp quá nhiều:", opts:["Bảng rối, khó phân tích","Bảng chính xác hơn","Bảng dễ hiểu hơn","Không ảnh hưởng gì"], ans:0},
+      {q:"Xác suất (tần suất) tích lũy bằng:", opts:["Tổng tần số các lớp trước + tần số lớp hiện tại, chia cho n","Tổng bình phương tần số","Trung bình cộng","Không xác định"], ans:0},
+      {q:"Mốt trong bảng phân phối khoảng tính theo công thức Mo = L + (Δ1/(Δ1+Δ2))×h. Đây là:", opts:["Công thức đúng","Sai","Không xác định","Chỉ dùng cho định tính"], ans:0},
+      {q:"Trong bảng phân phối, ký hiệu n thường chỉ:", opts:["Tổng tần số (tổng số đơn vị quan sát)","Số nhóm phân tổ","Giá trị trung bình","Biểu đồ tần số"], ans:0},
+      {q:"Khi phân tổ theo khoảng, điều kiện của khoảng lớp là:", opts:["Các khoảng phải liên tiếp, không trùng lặp","Có thể chồng lấn","Không cần đủ độ bao quát","Tùy ý chọn"], ans:0},
+      {q:"Khi dữ liệu gián đoạn (số con trong hộ), thường dùng:", opts:["Phân phối theo giá trị tiêu thức riêng lẻ","Phân phối theo khoảng","Phân phối tích lũy","Phân phối theo chỉ số"], ans:0},
+      {q:"Một bảng phân phối có 10 lớp, tổng số quan sát 200. Nếu lớp đầu có f=40, tần suất lớp đầu bằng:", opts:["20%","25%","40%","10%"], ans:0},
+      {q:"Nếu mean, median, mode gần như trùng nhau thì phân phối:", opts:["Đối xứng chuẩn","Lệch phải","Lệch trái","Không xác định"], ans:0},
+      {q:"Phân phối lệch phải thường có:", opts:["Mean > Median > Mode","Mean < Median < Mode","Mean = Median = Mode","Mean = Mode < Median"], ans:0},
+      {q:"Phân phối lệch trái thường có:", opts:["Mean > Median > Mode","Mean < Median < Mode","Mean = Median = Mode","Mean > Mode > Median"], ans:1},
+      {q:"Phân phối đồng đều có đặc điểm:", opts:["Mọi giá trị có tần số gần như bằng nhau","Có một mốt rõ ràng","Trung vị và trung bình khác xa","Độ lệch chuẩn rất nhỏ"], ans:0},
+      {q:"Tổng số quan sát trong bảng phân phối tần số bằng:", opts:["Tổng tất cả tần số các lớp","Tổng tất cả tần suất","Hiệu max – min","Tổng bình phương tần số"], ans:0},
+      {q:"Nếu có fi và xi, trung bình được tính theo:", opts:["x̄ = ∑xi/n","x̄ = ∑xi·fi/n","x̄ = ∑fi/n","x̄ = ∑xi²/n"], ans:1},
+      {q:"Độ dài khoảng lớp (h) thường được chọn sao cho:", opts:["Các lớp có chiều rộng bằng nhau","Các lớp càng rộng càng tốt","Mỗi lớp chỉ chứa một giá trị","Không có quy tắc"], ans:0},
+      {q:"Bảng phân phối có thể biểu diễn trực quan bằng:", opts:["Histogram","Polygon","Ogive","Tất cả các phương án trên"], ans:3},
+      {q:"Đa giác tần số (frequency polygon) vẽ bằng cách:", opts:["Nối trung điểm các cột histogram","Nối đỉnh các cột histogram","Nối chân các cột histogram","Dùng biểu đồ tròn"], ans:0},
+      {q:"Ogive thường dùng để xác định:", opts:["Trung vị","Tứ phân vị","Phân vị khác","Tất cả các phương án trên"], ans:3},
+      {q:"Khi số quan sát n càng lớn thì phân phối tần số càng có xu hướng:", opts:["Gần với phân phối chuẩn","Ngẫu nhiên, khó đoán","Đồng đều tuyệt đối","Không thay đổi"], ans:0},
+      {q:"Một bảng phân phối với số lớp quá ít sẽ:", opts:["Làm mất thông tin chi tiết","Làm rõ đặc điểm dữ liệu hơn","Tăng độ chính xác","Tạo ra histogram đẹp"], ans:0},
+      {q:"Phân phối chuẩn có hình dạng:", opts:["Chuông đối xứng","Lệch phải","Lệch trái","Dạng đều"], ans:0},
+      {q:"Trong SPSS, để vẽ biểu đồ ogive, ta chọn:", opts:["Cumulative Percent trong Frequencies","Graph → Pie chart","Analyze → Regression","Transform → Rank Cases"], ans:0}
+    ];
+
+    const quizDiv = document.getElementById("quiz");
+
+    questions.forEach((item, index) => {
+      const qDiv = document.createElement("div");
+      qDiv.className = "question";
+
+      const qText = document.createElement("p");
+      qText.textContent = `Câu ${index+1}. ${item.q}`;
+      qDiv.appendChild(qText);
+
+      const optsDiv = document.createElement("div");
+      optsDiv.className = "options";
+
+      item.opts.forEach((opt, i) => {
+        const label = document.createElement("label");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "q" + index;
+        radio.value = i;
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(" " + opt));
+        optsDiv.appendChild(label);
+      });
+
+      qDiv.appendChild(optsDiv);
+
+      const btn = document.createElement("button");
+      btn.textContent = "Trả lời";
+      const result = document.createElement("div");
+      result.className = "result";
+
+      btn.addEventListener("click", () => {
+        const checked = qDiv.querySelector("input[type=radio]:checked");
+        if (!checked) {
+          alert("Vui lòng chọn một đáp án!");
+          return;
+        }
+        const answer = parseInt(checked.value);
+        if (answer === item.ans) {
+          result.textContent = "✔ Chính xác!";
+          result.className = "result correct";
+        } else {
+          result.textContent = "✘ Sai. Đáp án đúng là: " + item.opts[item.ans];
+          result.className = "result wrong";
+        }
+      });
+
+      qDiv.appendChild(btn);
+      qDiv.appendChild(result);
+
+      quizDiv.appendChild(qDiv);
+    });
+  </script>
+</body>
+</html>
